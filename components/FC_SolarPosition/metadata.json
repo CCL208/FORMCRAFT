@@ -1,0 +1,77 @@
+
+{
+    "name": "Solar Position",
+    "nickname": "SolarPos",
+    "category": "My Tool",
+    "subcategory": "Environment",
+    "description": "Calculate solar altitude, azimuth and direction vector for a geographic location and time.",
+    "exposure": 2,
+    "ghpython": {
+        "isAdvancedMode": true,
+        "iconDisplay": 0,
+        "inputParameters": [
+            {
+                "name": "latitude",
+                "description": "Geographic latitude in degrees. North is positive.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "longitude",
+                "description": "Geographic longitude in degrees. East is positive.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "mode",
+                "description": "Calculation mode: Live or Specified. Default: Live.",
+                "typeHintID": "str",
+                "scriptParamAccess": 0,
+                "optional": true
+            },
+            {
+                "name": "date",
+                "description": "Date in YYYY-MM-DD format. Required in Specified mode.",
+                "typeHintID": "str",
+                "scriptParamAccess": 0,
+                "optional": true
+            },
+            {
+                "name": "time",
+                "description": "Time in HH:MM format. Required in Specified mode.",
+                "typeHintID": "str",
+                "scriptParamAccess": 0,
+                "optional": true
+            },
+            {
+                "name": "timezone",
+                "description": "IANA timezone name. Default: Asia/Taipei.",
+                "typeHintID": "str",
+                "scriptParamAccess": 0,
+                "optional": true
+            }
+        ],
+        "outputParameters": [
+            {
+                "name": "Altitude",
+                "description": "Solar altitude angle in degrees."
+            },
+            {
+                "name": "Azimuth",
+                "description": "Solar azimuth angle in degrees, clockwise from north."
+            },
+            {
+                "name": "SunVector",
+                "description": "Unit vector pointing toward the sun."
+            },
+            {
+                "name": "IsDaylight",
+                "description": "True if the sun is above the horizon."
+            },
+            {
+                "name": "Timestamp",
+                "description": "Timezone-aware timestamp used for calculation."
+            }
+        ]
+    }
+}
