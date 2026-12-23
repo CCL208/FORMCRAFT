@@ -1,13 +1,21 @@
 [project]
 name = "my_tool"
-version = "0.1.0"
-description = "One sentence: what this tool makes, and for whom."
+version = "0.1.2"
+description = "A Grasshopper toolkit for architectural facade design, solar shading analysis, and multi-objective optimization."
+authors = [
+    { name = "FORMCRAFT Lab" }
+]
 readme = "README.md"
 requires-python = ">=3.9"            # Rhino 8 runs CPython 3.9: the core must too
 dependencies = [
     "compas>=2.0",
     "tzdata>=2026.6",
 ]
+
+[project.urls]
+Repository = "https://github.com/CCL208/FORMCRAFT"
+
+
 
 # Tools for developing, never shipped to users.
 [dependency-groups]
