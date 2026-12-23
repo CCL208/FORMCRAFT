@@ -313,3 +313,38 @@ def analyze_shading_over_time(
         "sample_count": len(samples),
         "samples": samples,
     }
+
+
+def create_shading_evaluator(
+    latitude,
+    longitude,
+    date_value,
+    start_time,
+    end_time,
+    interval_minutes,
+    facade_width,
+    facade_height,
+):
+    """Create an evaluator for different panel dimensions.
+
+    The returned function accepts panel width and depth,
+    and returns the average shaded facade area in square meters.
+    """
+
+    def evaluate_design(width, depth):
+        result = analyze_shading_over_time(
+            latitude=latitude,
+            longitude=longitude,
+            date_value=date_value,
+            start_time=start_time,
+            end_time=end_time,
+            interval_minutes=interval_minutes,
+            facade_width=facade_width,
+            facade_height=facade_height,
+            panel_width=width,
+            panel_depth=depth,
+        )
+
+        return result["average_shaded_area"]
+
+    return evaluate_design

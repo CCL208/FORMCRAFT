@@ -8,6 +8,7 @@ from my_tool.shading import (
     calculate_shaded_area,
     project_panel_shadow,
     analyze_shading_over_time,
+    create_shading_evaluator,
 )
 
 def test_panel_projects_shadow_onto_facade():
@@ -207,3 +208,22 @@ def test_analyze_shading_over_time_invalid_time_range():
             panel_width=4,
             panel_depth=1,
         )
+
+def test_create_shading_evaluator():
+    evaluate_design = create_shading_evaluator(
+        latitude=25.0330,
+        longitude=121.5654,
+        date_value="2026-06-21",
+        start_time="08:00",
+        end_time="17:00",
+        interval_minutes=60,
+        facade_width=4,
+        facade_height=3,
+    )
+
+    result = evaluate_design(4, 1)
+
+    assert isinstance(result, float)
+    assert math.isfinite(result)
+    assert result >= 0
+    assert result <= 12
