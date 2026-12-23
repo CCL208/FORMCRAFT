@@ -1,0 +1,100 @@
+{
+  "name": "FC_ParetoOptimization",
+  "nickname": "ParetoOpt",
+  "category": "FORMCRAFT",
+  "subcategory": "Optimization",
+  "description": "Run multi-objective facade panel optimization. Minimizes panel area and maximizes average shaded area. V1 assumes a facade at Y=0 and sunlight from Y+ above the horizon.",
+  "exposure": 2,
+  "ghpython": {
+    "isAdvancedMode": true,
+    "iconDisplay": 0,
+    "inputParameters": [
+      {
+        "name": "latitude",
+        "description": "Geographic latitude in degrees. North is positive.",
+        "typeHintID": "float",
+        "scriptParamAccess": 0
+      },
+      {
+        "name": "longitude",
+        "description": "Geographic longitude in degrees. East is positive.",
+        "typeHintID": "float",
+        "scriptParamAccess": 0
+      },
+      {
+        "name": "date",
+        "description": "Date in YYYY-MM-DD format.",
+        "typeHintID": "str",
+        "scriptParamAccess": 0
+      },
+      {
+        "name": "start_time",
+        "description": "Start time in HH:MM format.",
+        "typeHintID": "str",
+        "scriptParamAccess": 0
+      },
+      {
+        "name": "end_time",
+        "description": "End time in HH:MM format.",
+        "typeHintID": "str",
+        "scriptParamAccess": 0
+      },
+      {
+        "name": "interval_minutes",
+        "description": "Solar analysis time interval in minutes.",
+        "typeHintID": "int",
+        "scriptParamAccess": 0
+      },
+      {
+        "name": "facade_width",
+        "description": "Facade width in model units.",
+        "typeHintID": "float",
+        "scriptParamAccess": 0
+      },
+      {
+        "name": "facade_height",
+        "description": "Facade height in model units.",
+        "typeHintID": "float",
+        "scriptParamAccess": 0
+      },
+      {
+        "name": "width_values",
+        "description": "Candidate panel widths.",
+        "typeHintID": "float",
+        "scriptParamAccess": 1
+      },
+      {
+        "name": "depth_values",
+        "description": "Candidate panel depths.",
+        "typeHintID": "float",
+        "scriptParamAccess": 1
+      }
+    ],
+    "outputParameters": [
+      {
+        "name": "AllResults",
+        "description": "Results for all candidate designs."
+      },
+      {
+        "name": "ParetoFront",
+        "description": "Non-dominated candidate designs."
+      },
+      {
+        "name": "ParetoWidth",
+        "description": "Panel widths of Pareto solutions."
+      },
+      {
+        "name": "ParetoDepth",
+        "description": "Panel depths of Pareto solutions."
+      },
+      {
+        "name": "ParetoPanelArea",
+        "description": "Panel areas of Pareto solutions."
+      },
+      {
+        "name": "ParetoShadowArea",
+        "description": "Average shaded areas of Pareto solutions."
+      }
+    ]
+  }
+}
