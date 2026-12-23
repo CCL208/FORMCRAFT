@@ -3,7 +3,7 @@
   "nickname": "ParetoOpt",
   "category": "FORMCRAFT",
   "subcategory": "Optimization",
-  "description": "Run multi-objective facade panel optimization. Minimizes panel area and maximizes average shaded area. V1 assumes a facade at Y=0 and sunlight from Y+ above the horizon.",
+  "description": "Run multi-objective facade panel optimization. Minimizes panel area and maximizes average shaded area. V1 assumes a facade at Y=0, with its exterior on the Y- side. Sunlight must come from Y- above the horizon.",
   "exposure": 2,
   "ghpython": {
     "isAdvancedMode": true,
@@ -98,3 +98,4 @@
     ]
   }
 }
+

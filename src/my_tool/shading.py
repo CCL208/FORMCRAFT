@@ -106,7 +106,7 @@ def project_panel_shadow(
 
     Coordinates:
         Facade: Y = 0, X = [0, facade_width], Z = [0, facade_height]
-        Panel:  horizontal rectangle extending from Y = 0 to Y = panel_depth
+        Panel: horizontal rectangle extending from Y = 0 to Y = -panel_depth
 
     sun_vector points from the observer toward the sun.
     Incoming light therefore travels in direction -sun_vector.
@@ -133,7 +133,8 @@ def project_panel_shadow(
         raise ValueError("sun_vector must not be a zero vector.")
 
     # Sun must be in front of the facade (Y+) and above the horizon.
-    if sy <= 1e-12 or sz <= 1e-12:
+    # Sun must be in front of the south-facing facade (Y-) and above the horizon.
+    if sy >= -1e-12 or sz <= 1e-12:
         return []
 
     if panel_center_x is None:
@@ -155,8 +156,8 @@ def project_panel_shadow(
     panel_corners = [
         (x_min, 0.0),
         (x_max, 0.0),
-        (x_max, panel_depth),
-        (x_min, panel_depth),
+        (x_max, -panel_depth),
+        (x_min, -panel_depth),
     ]
 
     projected = []
