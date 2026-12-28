@@ -1,0 +1,96 @@
+
+{
+    "name": "Solar Shading Analysis",
+    "nickname": "Shading",
+    "category": "My Tool",
+    "subcategory": "Environment",
+    "description": "Calculate the average shaded area of a facade over a specified time period using a horizontal shading panel.",
+    "exposure": 2,
+    "ghpython": {
+        "isAdvancedMode": true,
+        "iconDisplay": 0,
+        "inputParameters": [
+            {
+                "name": "Latitude",
+                "description": "Geographic latitude in degrees. North is positive.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "Longitude",
+                "description": "Geographic longitude in degrees. East is positive.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "Date",
+                "description": "Analysis date in YYYY-MM-DD format.",
+                "typeHintID": "str",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "StartTime",
+                "description": "Starting time in HH:MM format.",
+                "typeHintID": "str",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "EndTime",
+                "description": "Ending time in HH:MM format.",
+                "typeHintID": "str",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "Interval",
+                "description": "Sampling interval in minutes.",
+                "typeHintID": "int",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "FacadeWidth",
+                "description": "Facade width in meters.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "FacadeHeight",
+                "description": "Facade height in meters.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "PanelWidth",
+                "description": "Shading panel width in meters.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "PanelDepth",
+                "description": "Shading panel depth in meters.",
+                "typeHintID": "float",
+                "scriptParamAccess": 0
+            },
+            {
+                "name": "Timezone",
+                "description": "IANA timezone name. Default: Asia/Taipei.",
+                "typeHintID": "str",
+                "scriptParamAccess": 0,
+                "optional": true
+            }
+        ],
+        "outputParameters": [
+            {
+                "name": "AverageArea",
+                "description": "Average shaded facade area in square meters."
+            },
+            {
+                "name": "SampleCount",
+                "description": "Number of solar position samples."
+            },
+            {
+                "name": "SampleAreas",
+                "description": "List of shaded facade areas at each sample time."
+            }
+        ]
+    }
+}

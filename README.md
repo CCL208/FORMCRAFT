@@ -1,142 +1,160 @@
-# my_tool
+# FORMCRAFT
 
-One sentence: what this tool makes, and for whom.
+**FORMCRAFT is a Python-based Grasshopper toolkit for architectural facade design, solar shading analysis, and multi-objective optimization.**
 
-> Made from [ghuser-template](https://github.com/rccn-dev/ghuser-template): a pure
-> Python core, tested outside Rhino, shipped as Grasshopper components in one `.yak`.
-> Rename the four things below, then delete this note.
+It helps designers evaluate facade shading performance and explore alternative shading-panel dimensions through a Pareto optimization workflow.
 
-## Layout
+## Features
 
+### 1. Solar Shading Analysis
+
+`FC_ShadingAnalysis`
+
+Evaluates the shaded area produced by a facade shading panel over a selected time period.
+
+**Inputs:**
+- Latitude and longitude
+- Date
+- Start time and end time
+- Sampling interval in minutes
+- Facade width and height
+- Panel width and depth
+- Timezone
+
+**Outputs:**
+- Average shaded area
+- Number of samples
+- Shaded area at each sample
+
+### 2. Pareto Optimization
+
+`FC_ParetoOptimization`
+
+Searches different combinations of shading-panel width and depth and evaluates their performance.
+
+The optimization considers two objectives:
+
+- Minimize panel area.
+- Maximize average shaded area.
+
+**Inputs:**
+- Latitude and longitude
+- Date and analysis time range
+- Sampling interval
+- Facade width and height
+- Candidate panel widths
+- Candidate panel depths
+
+**Outputs:**
+- All evaluated designs
+- Pareto-optimal designs
+- Pareto width values
+- Pareto depth values
+- Pareto panel areas
+- Pareto average shaded areas
+
+The component returns a Pareto front rather than selecting one universally best design. Designers can compare the trade-offs between material area and shading performance.
+
+## Geometry and Solar Model
+
+The current V1 model uses the following coordinate convention:
+
+- X: East–West direction
+- Y: North–South direction
+- Z: Vertical direction
+- Facade plane: Y = 0
+- Facade exterior: Y-negative side
+- Shading panel: Extends from Y = 0 toward negative Y
+
+The model evaluates sunlight coming from the Y-negative side and above the horizon.
+
+The current implementation assumes this fixed facade orientation.
+
+## Project Structure
+
+```text
+FORMCRAFT/
+├── components/
+│   ├── FC_ParetoOptimization/
+│   ├── FC_ShadingAnalysis/
+│   └── ...
+├── src/
+│   └── my_tool/
+│       ├── optimization.py
+│       ├── shading.py
+│       ├── solar.py
+│       └── ...
+├── tests/
+├── scripts/
+├── pyproject.toml
+├── README.md
+└── yak.json
 ```
-my_tool/
-├── pyproject.toml            name, Python, dependencies; [tool.ghuser] for the build
-├── src/my_tool/              1. CORE     pure Python + COMPAS. No Rhino in here
-├── tests/                    2. SPEC     pytest. What "correct" means
-├── components/Mt_*/          3. ADAPTERS one folder per Grasshopper component
-│   ├── code.py               │           find the core, call it, convert
-│   ├── metadata.json         │           name, inputs, outputs
-│   └── icon.png              │           24 x 24
-├── yak.json                  the package's description in Rhino's Package Manager
-├── scripts/dev.py            4. DEV      components linked into Grasshopper, core read from src/
-├── scripts/ghuser.py         5. SHIP     components/ -> dist/*.yak, core inside
-├── scripts/tests/            the scripts' own tests (CI runs them; you never edit them)
-└── .github/workflows/        6. PIPELINE tests on every push; build, and release on a tag
+
+The project separates the Python core from the Grasshopper component adapters:
+
+- `src/my_tool/`: Core calculations and algorithms.
+- `components/`: Grasshopper component interfaces and metadata.
+- `tests/`: Automated tests for the Python core and component definitions.
+
+## Requirements
+
+- Windows 11
+- Rhino 8
+- Grasshopper
+- Python 3.9 or later for the Python project environment
+- `uv` for project dependency management and development
+
+## Installation
+
+The project is distributed as a Rhino 8 Yak package.
+
+**Release package:**
+
+`my-tool-0.1.2-rh8_0-any.yak`
+
+To install the package using Rhino 8's Yak command-line tool on Windows:
+
+```powershell
+& "C:\Program Files\Rhino 8\System\Yak.exe" install ".\my-tool-0.1.2-rh8_0-any.yak"
 ```
 
-The rule that holds it together: **`src/` never imports Rhino, and
-`components/` never contains logic.**
+Restart Rhino and open Grasshopper after installation.
 
-## The samples
+The `FC_ParetoOptimization` and `FC_ShadingAnalysis` components should then be available in the Grasshopper component tabs.
 
-Six components in a "My Tool" tab, four panels. Each is the whole path for one
-Grasshopper feature: a core function in `src/my_tool/`, its test in `tests/`, and the
-adapter in `components/`. Keep the ones you can start from, delete the rest (all three
-parts, and the export in `src/my_tool/__init__.py`).
+## Development and Testing
 
-| Panel | Component | Shows |
-| --- | --- | --- |
-| Structure | `Mt_ColumnGrid` | item inputs: numbers, an optional one with a default; points out |
-| Structure | `Mt_GridLabels` | a true/false input, text out; a second row in the panel (`exposure: 4`) |
-| Analysis | `Mt_SpanCheck` | a list in (`"scriptParamAccess": "list"`); four outputs; colours; an orange warning |
-| Geometry | `Mt_ColumnAxes` | points and a vector in, lines out: Rhino geometry to plain numbers and back |
-| Geometry | `Mt_FloorArea` | a curve in; the core's `ValueError` shown as the component's red error |
-| Data | `Mt_AreaSchedule` | a tree in and out (`"tree"`), one branch per floor; text out |
-
-What sets each of these, in `metadata.json`:
-
-| Key | Sets | Values |
-| --- | --- | --- |
-| `category`, `subcategory` | the tab, and the panel in it | any text |
-| `exposure` | the row in the panel | `2` first, `4` second, `8` third ...; `-1` hidden |
-| `typeHintID` | what an input converts its data to | `int`, `float`, `bool`, `str`, `point`, `vector`, `curve`, `line`, `mesh`, `brep`, `color`, ... |
-| `scriptParamAccess` | one item per run, the whole list, or the whole tree | `item`, `list`, `tree` |
-| `optional` | may stay unconnected (it then arrives as `None`) | `true`, `false` |
-
-`tests/test_components.py` checks these against what the build accepts, and that
-every adapter imports `Grasshopper`, `Rhino` and `System`: Rhino writes type hints
-such as `System.Collections.Generic.List[float]` into `RunScript` when you place a
-component, and without those names it cannot run.
-
-## Make it yours: rename four things
-
-| What | Where | Example |
-| --- | --- | --- |
-| the Python package | the folder `src/my_tool/`, `pyproject.toml` (`name`, `packages`, `yak-include`), the imports in `tests/` and `components/*/code.py` | `canopy_kit` |
-| the Rhino package | `yak-name` in `pyproject.toml`, `PACKAGE` in every `code.py` (a test checks they match) | `canopy-kit` |
-| the component prefix | every folder `components/Mt_*/` and the class name inside its `code.py` (they must match) | `Ck_` |
-| who and what | `yak.json`, `description` in `pyproject.toml`, `category` in each `metadata.json`, this README | |
-
-Then check nothing was missed: `grep -rn "my_tool\|my-tool\|Mt_" .` should
-print nothing.
-
-## You need
-
-Rhino 8, [uv](https://docs.astral.sh/uv/), git, and Docker ([Docker Desktop](https://www.docker.com/products/docker-desktop/),
-OrbStack or colima), running. The first build makes the builder image on your
-machine, once: a few minutes.
-
-## Work on it
+Install the project dependencies:
 
 ```bash
-uv sync                          # once: creates .venv with the core installed
-uv run pytest                    # the spec. Run it after every change
-uv run --python 3.9 pytest       # the same, on Rhino 8's Python: what CI runs
+uv sync
 ```
 
-Add a function: write its test in `tests/` first, then the function in
-`src/my_tool/`, then export it from `src/my_tool/__init__.py`.
-
-## See it in Grasshopper
+Run the automated test suite:
 
 ```bash
-uv run scripts/dev.py            # build, link into Grasshopper, reload a running Rhino
+python -m pytest
 ```
 
-The components now read the core straight from `src/`. Run `dev.py` after every
-edit; what else to do depends on what you edited:
+The tests verify the Python core functions and Grasshopper component definitions without requiring the Rhino graphical interface.
 
-| You edit | Then |
-| --- | --- |
-| `src/` | nothing: the canvas recomputes with the new core |
-| a `code.py` | replace that component on the canvas |
-| a `metadata.json` or `icon.png`, or add a component | restart Rhino, then replace it |
+## Build the Yak Package
 
-A component placed on the canvas keeps the `code.py` it was placed with, and a `.gh`
-file saves it that way. So a dev component checks, when it loads, that it matches the
-latest `dev.py` build. If not, it stops with the reason on it (`dev: replace`,
-`dev: restart, replace`) instead of quietly running old code.
-`uv run scripts/dev.py status` says what Grasshopper loads and what collides.
-
-To add a component: copy the sample closest to it (item, list or tree; numbers or
-geometry) to a new folder, rename the class to match the folder, change the call and
-the conversion at the bottom of `code.py`, and list the inputs and outputs in
-`metadata.json`. The input names in `RunScript(self, ...)` must be the names in
-`metadata.json`, and it returns one value per output; `tests/test_components.py`
-checks both.
-
-## Ship it
+To build the Grasshopper package:
 
 ```bash
-uv run scripts/dev.py uninstall          # the dev link and the .yak must not both load
-uv run scripts/ghuser.py --version 0.1.0 # dist/my-tool-0.1.0-rh8_0-any.yak
+uv run --no-project --python 3.11 scripts/ghuser.py --version 0.1.2
 ```
 
-The `.yak` is the whole tool: the core travels inside it (`lib/my_tool`). Drag
-it onto Rhino 8, **restart Rhino**, and check the components work from the
-ribbon before you share it. Components from the dev build now stop
-(`dev: not deployed`): replace them with the installed ones in any `.gh` you share.
-Uninstall the `.yak` in the Package Manager before going back to `dev.py`.
+The generated package is placed in the `dist/` directory.
 
-## Release
+## Version
 
-```bash
-git tag v0.1.0 && git push --tags
-```
+**Current release:** 0.1.2
 
-CI builds, verifies and attaches the `.yak` to a GitHub Release. The tag is
-the version: it is written into the package and into every component.
+**Target platform:** Rhino 8 on Windows
 
-`[tool.ghuser] builder` pins the ghuser-builder release that builds it all.
-Change it on purpose, like a lockfile: a newer one can write files an older
-Rhino does not load.
+## Project Repository
+
+[FORMCRAFT on GitHub](https://github.com/CCL208/FORMCRAFT)
